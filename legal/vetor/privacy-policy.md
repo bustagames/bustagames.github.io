@@ -1,3 +1,6 @@
+---
+layout: legal
+---
 **Privacy Policy**
 
 This privacy policy applies to the Vetor app for mobile devices, together with any related services operated by Busta Games and Software (collectively, the "Application"). Busta Games and Software is hereby referred to as the "Service Provider".

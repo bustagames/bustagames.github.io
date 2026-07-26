@@ -1,3 +1,6 @@
+---
+layout: legal
+---
 **Terms & Conditions**  
 
 These terms and conditions apply to the Vetor app for mobile devices, together with any related services operated by Busta Games and Software (collectively, the "Application"). Busta Games and Software is hereby referred to as the "Service Provider".
