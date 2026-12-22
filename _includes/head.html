@@ -6,18 +6,26 @@
 {% assign og_url = page.url | absolute_url %}
 {% assign og_image = page.og_image | default: "/logo.webp" | absolute_url %}
 <head>
-    <title>{{ meta_title }}</title>
+    <title>{{ meta_title | escape }}</title>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta name="robots" content="index, follow">
     <meta content="{{ meta_description | strip_html | normalize_whitespace | escape }}" name="description">
-    <meta content="{{ theme_color }}" name="theme-color">
+    <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url | escape }}">
+    <meta content="{{ theme_color | escape }}" name="theme-color">
     <meta content="{{ meta_title | escape }}" property="og:title">
-    <meta content="{{ og_image }}" property="og:image">
+    <meta content="{{ og_image | escape }}" property="og:image">
     <meta content="{{ meta_description | strip_html | normalize_whitespace | escape }}" property="og:description">
-    <meta content="{{ og_url }}" property="og:url">
+    <meta content="{{ og_url | escape }}" property="og:url">
+    <meta content="{{ site.data.company.name | escape }}" property="og:site_name">
+    <meta content="en_US" property="og:locale">
     <meta content="1200" property="og:image:width">
     <meta content="627" property="og:image:height">
     <meta content="website" property="og:type">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="{{ meta_title | escape }}" name="twitter:title">
+    <meta content="{{ meta_description | strip_html | normalize_whitespace | escape }}" name="twitter:description">
+    <meta content="{{ og_image | escape }}" name="twitter:image">
     <link href="/favicon.ico" rel="icon" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

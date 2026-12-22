@@ -5,7 +5,7 @@
     {% assign platform_url = include.game[url_key] %}
     {% assign platform = site.data.platforms[platform_key] %}
     {% if platform_url %}
-    <a class="rb-platform-button {{ platform.class_name }}" href="{{ platform_url }}" target="_blank" rel="noreferrer">
+    <a class="rb-platform-button {{ platform.class_name }}" href="{{ platform_url }}" target="_blank" rel="noopener noreferrer">
         <span uk-icon="icon: {{ platform.icon }}"></span>
         <span>{{ platform.label }}</span>
     </a>

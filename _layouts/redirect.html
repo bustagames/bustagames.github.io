@@ -6,10 +6,10 @@ layout: compress
 {% include head.html %}
 <body class="rb-redirect-page">
     <script>
-        const androidUrl = "{{ page.android-url }}";
-        const iosUrl = "{{ page.ios-url }}";
-        const pcUrl = "{{ page.steam-url }}";
-        const webUrl = "{{ page.web-url }}";
+        const androidUrl = {{ page.android-url | jsonify }};
+        const iosUrl = {{ page.ios-url | jsonify }};
+        const pcUrl = {{ page.steam-url | jsonify }};
+        const webUrl = {{ page.web-url | jsonify }};
 
         function detectPlatform() {
             const ua = navigator.userAgent || navigator.vendor || window.opera;
@@ -21,7 +21,7 @@ layout: compress
         function loadIcon() {
             const img = document.createElement("img");
             img.src = "/assets/games/{{ page.slug }}/app-icon.webp";
-            img.alt = "{{ page.title }} Icon";
+            img.alt = {{ page.title | append: " Icon" | jsonify }};
             img.className = "rb-app-icon";
             return img;
         }

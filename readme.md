@@ -4,11 +4,11 @@ Busta Games Home Page
 
 # Setup
 
-This site is built with Jekyll and is pinned to the GitHub Pages dependency set.
+This site is built with Jekyll using the latest compatible GitHub Pages dependency set.
 
-Use Ruby `3.3.4` locally. The repository includes `.ruby-version` so version managers such as `rbenv`, `asdf`, or `mise` can pick it up automatically.
+Use Ruby `3.3.4` locally. The repository includes `.ruby-version` so version managers such as `rbenv`, `asdf`, or `mise` can pick it up automatically. The GitHub Pages gem is intentionally unpinned so Bundler resolves the latest compatible version.
 
-On macOS, avoid the system Ruby. Install a user-managed Ruby and Bundler, then install gems from the lockfile:
+On macOS, avoid the system Ruby. Install a user-managed Ruby and Bundler, then install the gems:
 
 ```sh
 bundle install
