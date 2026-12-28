@@ -27,7 +27,9 @@ layout: compress
         }
 
         function fallback() {
+            {% unless page.hide-icon %}
             document.getElementById("links").prepend(loadIcon());
+            {% endunless %}
             document.querySelector(".rb-redirect-body").style.display = "flex";
         }
 
@@ -47,8 +49,8 @@ layout: compress
 
             if (platform === "android" && androidUrl) target = androidUrl;
             else if (platform === "ios" && iosUrl) target = iosUrl;
+            else if (pcUrl) target = pcUrl;
             /*
-            else if (platform === "pc" && pcUrl) target = pcUrl;
             else if (webUrl) target = webUrl;
             */
 
