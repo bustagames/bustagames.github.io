@@ -31,7 +31,8 @@ layout: compress
         {% if game.screenshots.size > 0 %}
         <section class="rb-game-screenshots" aria-labelledby="screenshots-heading">
             <h2 id="screenshots-heading">Screenshots</h2>
-            <div class="rb-screenshot-grid">
+            {% assign first_screenshot = game.screenshots | first %}
+            <div class="rb-screenshot-grid{% if first_screenshot.width > first_screenshot.height %} rb-screenshot-grid--landscape{% endif %}">
                 {% for screenshot in game.screenshots %}
                 <a href="{{ game_art | append: screenshot.image | relative_url }}">
                     <img src="{{ game_art | append: screenshot.image | relative_url }}" alt="{{ screenshot.alt | escape }}" width="{{ screenshot.width }}" height="{{ screenshot.height }}" loading="lazy" decoding="async">

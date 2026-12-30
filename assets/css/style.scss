@@ -354,10 +354,12 @@ a:hover { color: var(--ink); }
 
 .rb-screenshot-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(.75rem, 2vw, 1.2rem);
   margin-top: 1rem;
 }
+
+.rb-screenshot-grid--landscape { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 .rb-screenshot-grid img { width: 100%; height: auto; border-radius: 10px; }
 
@@ -426,7 +428,7 @@ a:hover { color: var(--ink); }
 @media (max-width: 850px) {
   .rb-games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rb-carousel__track { grid-auto-columns: calc((100% - var(--gap)) / 2); }
-  .rb-screenshot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rb-screenshot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 600px) {
@@ -440,7 +442,7 @@ a:hover { color: var(--ink); }
   .rb-engine { grid-template-columns: auto minmax(0, 1fr); row-gap: .1rem; }
   .rb-engine a { grid-column: 2; }
   .rb-site-footer__grid { flex-direction: column; }
-  .rb-screenshot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rb-screenshot-grid--landscape { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 350px) {
