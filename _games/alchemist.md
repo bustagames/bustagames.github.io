@@ -6,6 +6,8 @@ description: "Finish your research and brew your potions before dawn."
 release_date: 2020-08-29
 android-url: https://play.google.com/store/apps/details?id=games.busta.alchemist
 ios-url: https://apps.apple.com/us/app/the-night-of-the-alchemist/id6749644367
+web-url: https://busta.itch.io/alchemist-rgine
+web-label: Play the remake on
 prototype_url: https://busta.itch.io/the-alchemist
 screenshots:
   - image: screenshot-house.webp
