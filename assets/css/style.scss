@@ -95,12 +95,13 @@ a:hover { color: var(--ink); }
 .rb-site-header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: clamp(1.2rem, 2.8vw, 2.5rem);
   padding-block: 1.1rem;
   border-bottom: 1px solid var(--line);
 }
 
-.rb-brand, .rb-nav a, .rb-social-link, .rb-text-link {
+.rb-brand, .rb-social-link, .rb-text-link {
   display: inline-flex;
   align-items: center;
   gap: .45rem;
@@ -109,42 +110,34 @@ a:hover { color: var(--ink); }
 }
 
 .rb-brand {
-  color: #cdd9e5;
-  font-family: var(--heading);
-  font-size: clamp(1.25rem, 2.65vw, 1.8rem);
-  font-weight: 700;
-  letter-spacing: -.055em;
-  white-space: nowrap;
+  gap: clamp(.45rem, 1vw, .75rem);
 }
 
-.rb-brand img {
+.rb-brand__icon {
   width: clamp(1.8rem, 3.6vw, 2.375rem);
   height: auto;
   border-radius: 24%;
 }
 
-.rb-nav, .rb-social-links {
+.rb-brand__wordmark {
+  /* The original logo's lettering occupies the bottom 98 of its 596 pixels. */
+  position: relative;
+  overflow: hidden;
+  width: clamp(9.5rem, 17vw, 13.5rem);
+  aspect-ratio: 800 / 98;
+}
+
+.rb-brand__wordmark img {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: auto;
+}
+
+.rb-social-links {
   display: flex;
   align-items: center;
   gap: clamp(1rem, 2.2vw, 1.75rem);
-}
-
-.rb-nav { margin-left: auto; }
-.rb-nav a { color: var(--muted); font-weight: 700; }
-.rb-nav a[aria-current], .rb-nav a:hover { color: var(--accent); }
-
-.rb-social-links {
-  position: relative;
-  padding-left: clamp(1.2rem, 2.8vw, 2.5rem);
-}
-
-.rb-social-links::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  width: 1px;
-  height: 1.5rem;
-  background: var(--line);
 }
 
 .rb-social-link {
@@ -161,16 +154,27 @@ a:hover { color: var(--ink); }
 
 .rb-games-section { padding-top: clamp(2rem, 5.5vw, 4.75rem); }
 
-.rb-section-heading {
+.rb-games-section:has(.rb-carousel) { padding-top: clamp(1.25rem, 3vw, 2.75rem); }
+
+.rb-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.rb-gallery-link {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .5rem 1rem;
+  justify-content: flex-end;
+}
+
+.rb-section-heading {
   margin-bottom: clamp(1.25rem, 3vw, 2.35rem);
 }
 
 .rb-section-heading h1 span { color: var(--blue); }
-.rb-section-heading a { white-space: nowrap; }
 
 .rb-games-grid, .rb-carousel__track {
   --gap: clamp(1.15rem, 2.7vw, 2.1rem);
@@ -232,7 +236,30 @@ a:hover { color: var(--ink); }
 }
 
 .rb-game-card h2 { font-size: clamp(1.3rem, 2.35vw, 1.85rem); }
-.rb-game-card__download { align-self: flex-start; margin-top: auto; padding-top: .25rem; }
+.rb-game-card__feature { margin-bottom: .8rem; }
+
+.rb-game-card__download {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: auto;
+  padding: .5rem .9rem;
+  border: 1px solid #365a73;
+  border-radius: 8px;
+  background: #1b3347;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.rb-game-card__download:hover {
+  background: #254a63;
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.rb-game-card__download span { color: var(--accent); }
 
 .rb-carousel__controls, .rb-carousel__positions {
   display: flex;
@@ -340,24 +367,36 @@ a:hover { color: var(--ink); }
   gap: .6rem 1.5rem;
 }
 
-.rb-platform-list { display: flex; flex-wrap: wrap; gap: .65rem; }
-
-.rb-platform-button {
-  display: inline-flex;
+.rb-platform-list {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: .5rem;
-  min-height: 46px;
-  padding: .55rem .95rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--ink);
-  font-weight: 800;
+  gap: 12px;
 }
 
-.rb-platform-button:hover { border-color: var(--accent); text-decoration: none; }
-.rb-platform-button .uk-icon { color: var(--accent); }
+.rb-store-badge { display: inline-flex; border-radius: 8px; }
+.rb-store-badge img { height: 48px; width: auto; }
+.rb-store-badge:hover { outline: 1px solid var(--accent); outline-offset: 3px; }
+
+.rb-itch-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 48px;
+  padding: .35rem .75rem;
+  border: 1px solid #a45e67;
+  border-radius: 8px;
+  background: #3b2028;
+  color: #fff;
+  font-size: .7rem;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.rb-itch-button img { flex: none; }
+.rb-itch-button strong { display: block; font-size: 1.1rem; color: #fff; }
+.rb-itch-button:hover { color: #fff; background: #572934; text-decoration: none; }
+.rb-store-attribution { margin-top: 1rem; color: var(--muted); font-size: .75rem; }
 
 .rb-redirect-body {
   min-height: 100vh;
@@ -385,19 +424,16 @@ a:hover { color: var(--ink); }
 }
 
 @media (max-width: 850px) {
-  .rb-site-header { flex-wrap: wrap; gap: .15rem 1rem; padding-block: .75rem .35rem; }
-  .rb-social-links { width: 100%; padding-left: 0; gap: .55rem 1.35rem; }
-  .rb-social-links::before { display: none; }
   .rb-games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rb-carousel__track { grid-auto-columns: calc((100% - var(--gap)) / 2); }
   .rb-screenshot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 600px) {
-  .rb-social-links { justify-content: space-between; gap: .5rem; }
+  .rb-site-header { flex-wrap: wrap; gap: .15rem 1rem; padding-block: .55rem .25rem; }
+  .rb-social-links { width: 100%; justify-content: space-between; gap: .5rem; }
   .rb-social-link { font-size: clamp(.75rem, 3.5vw, .925rem); gap: .3rem; }
-  .rb-nav a, .rb-section-heading a { font-size: .85rem; }
-  .rb-section-heading { gap: .5rem; }
+  .rb-gallery-link { justify-content: center; }
   .rb-games-grid { grid-template-columns: 1fr; }
   .rb-carousel__track { grid-auto-columns: 86%; }
   .rb-carousel__positions button { width: clamp(30px, 10vw, 44px); }
@@ -408,6 +444,9 @@ a:hover { color: var(--ink); }
 }
 
 @media (max-width: 350px) {
+  .rb-platform-list { gap: 8px; }
+  .rb-store-badge img { height: 44px; }
+  .rb-itch-button { min-height: 44px; }
   .rb-social-link .uk-icon svg { width: 16px; height: 16px; }
   .rb-section-heading h1 { font-size: 2rem; }
 }

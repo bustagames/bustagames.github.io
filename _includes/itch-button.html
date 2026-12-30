@@ -1,0 +1,4 @@
+<a class="rb-itch-button" href="{{ include.url | escape }}"{% if include.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>
+    <img src="{{ '/assets/stores/itch-io.svg' | relative_url }}" alt="" width="24" height="24">
+    <span>{{ include.label | escape }}<strong>itch.io</strong></span>
+</a>

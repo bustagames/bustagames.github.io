@@ -46,7 +46,7 @@ layout: compress
             <a class="rb-text-link" href="{{ game.youtube-url | escape }}">Watch the trailer <span aria-hidden="true">↗</span></a>
             {% endif %}
             {% if game.prototype_url %}
-            <a class="rb-text-link" href="{{ game.prototype_url | escape }}">Play the original prototype <span aria-hidden="true">↗</span></a>
+            {% include itch-button.html url=game.prototype_url label="Play the original prototype" %}
             {% endif %}
         </div>
         {% endif %}

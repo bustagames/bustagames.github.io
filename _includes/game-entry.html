@@ -7,5 +7,5 @@
         {% if card_game.genre %}<p class="rb-game-card__genre">{{ card_game.genre | escape }}</p>{% endif %}
         <h2>{{ card_game.title | escape }}</h2>
     </a>
-    <a class="rb-text-link rb-game-card__download" href="{{ card_game.url | relative_url }}" aria-label="Get {{ card_game.title | escape }}">Get game <span aria-hidden="true">↗</span></a>
+    <a class="rb-game-card__download" href="{{ card_game.url | relative_url }}" aria-label="Get {{ card_game.title | escape }}">Get game <span aria-hidden="true">↗</span></a>
 </article>

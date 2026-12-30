@@ -1,15 +1,12 @@
-{% assign company = site.data.company %}
 <a class="rb-skip-link" href="#main">Skip to content</a>
 <header class="rb-container">
     <div class="rb-site-header">
         <a class="rb-brand" href="{{ '/' | relative_url }}">
-            <img src="{{ '/icon.png' | relative_url }}" alt="" width="38" height="38">
-            <span>busta.games</span>
+            <img class="rb-brand__icon" src="{{ '/icon.png' | relative_url }}" alt="" width="38" height="38">
+            <span class="rb-brand__wordmark">
+                <img src="{{ '/logo.webp' | relative_url }}" alt="busta.games" width="800" height="596">
+            </span>
         </a>
-        <nav class="rb-nav" aria-label="Main navigation">
-            <a href="{{ '/games/' | relative_url }}"{% if page.url == '/games/' %} aria-current="page"{% endif %}>Games</a>
-            <a href="#studio">Studio</a>
-        </nav>
         <nav class="rb-social-links" aria-label="Social profiles">
             {% include social-links.html %}
         </nav>

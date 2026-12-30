@@ -1,16 +1,15 @@
-android:
-  label: Google Play
-  icon: android-robot
-  class_name: rb-platform-button--android
 ios:
-  label: App Store
-  icon: apple
-  class_name: rb-platform-button--ios
-web:
-  label: Itch.io
-  icon: world
-  class_name: rb-platform-button--web
+  label: Download on the App Store
+  badge: /assets/stores/app-store.svg
+  width: 120
+  height: 40
+android:
+  label: Get it on Google Play
+  badge: /assets/stores/google-play.png
+  width: 564
+  height: 168
 steam:
-  label: Steam
-  icon: desktop
-  class_name: rb-platform-button--steam
+  label: View on Steam
+  badge: /assets/stores/steam.webp
+  width: 300
+  height: 100
