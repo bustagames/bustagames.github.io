@@ -1,0 +1,57 @@
+---
+layout: compress
+---
+{% assign game = site.games | where: 'slug', page.game_slug | first %}
+{% assign game_art = '/assets/games/' | append: game.slug | append: '/' %}
+{% assign game_banner = game_art | append: 'banner.webp' %}
+<!doctype html>
+<html lang="en">
+{% include head.html title=game.title description=game.description image=game_banner %}
+<body class="rb-studio-page">
+{% include site-header.html %}
+<main id="main" class="rb-container rb-game-page">
+    <a class="rb-text-link rb-back-link" href="{{ '/games/' | relative_url }}"><span aria-hidden="true">←</span> All games</a>
+    <article aria-labelledby="game-title">
+        <div class="rb-game-intro">
+            <img class="rb-game-banner" src="{{ game_banner | relative_url }}" alt="" decoding="async">
+            <div class="rb-game-intro__content">
+                <img class="rb-app-icon" src="{{ game_art | append: 'app-icon.webp' | relative_url }}" alt="" width="72" height="72">
+                {% if game.genre %}<p class="rb-game-card__genre">{{ game.genre | escape }}</p>{% endif %}
+                <h1 id="game-title">{{ game.title | escape }}</h1>
+                <p class="rb-game-tagline">{{ game.description | escape }}</p>
+                {% include platform-buttons.html game=game %}
+            </div>
+        </div>
+
+        <section class="rb-game-about" aria-labelledby="about-game-heading">
+            <h2 id="about-game-heading">About the game</h2>
+            {{ game.content | markdownify }}
+        </section>
+
+        {% if game.screenshots.size > 0 %}
+        <section class="rb-game-screenshots" aria-labelledby="screenshots-heading">
+            <h2 id="screenshots-heading">Screenshots</h2>
+            <div class="rb-screenshot-grid">
+                {% for screenshot in game.screenshots %}
+                <a href="{{ game_art | append: screenshot.image | relative_url }}">
+                    <img src="{{ game_art | append: screenshot.image | relative_url }}" alt="{{ screenshot.alt | escape }}" width="{{ screenshot.width }}" height="{{ screenshot.height }}" loading="lazy" decoding="async">
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+        {% if game.youtube-url or game.prototype_url %}
+        <div class="rb-game-extras">
+            {% if game.youtube-url %}
+            <a class="rb-text-link" href="{{ game.youtube-url | escape }}">Watch the trailer <span aria-hidden="true">↗</span></a>
+            {% endif %}
+            {% if game.prototype_url %}
+            <a class="rb-text-link" href="{{ game.prototype_url | escape }}">Play the original prototype <span aria-hidden="true">↗</span></a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </article>
+</main>
+{% include site-footer.html %}
+</body>
+</html>

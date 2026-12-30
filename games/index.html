@@ -1,0 +1,22 @@
+---
+layout: default
+title: Games
+description: Browse all games released by Busta Games.
+permalink: /games/
+body_class: rb-studio-page
+---
+{% include site-header.html %}
+<main id="main" class="rb-container">
+    <section class="rb-games-section" aria-labelledby="games-heading">
+        <div class="rb-section-heading">
+            <h1 id="games-heading">All games<span>.</span></h1>
+        </div>
+        {% assign released_games = site.games | sort: 'release_date' | reverse %}
+        <ul class="rb-games-grid">
+            {% for game in released_games %}
+            <li>{% include game-entry.html game=game eager=forloop.first %}</li>
+            {% endfor %}
+        </ul>
+    </section>
+</main>
+{% include site-footer.html %}

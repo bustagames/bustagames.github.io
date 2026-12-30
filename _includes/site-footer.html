@@ -1,21 +1,17 @@
 {% assign company = site.data.company %}
-<footer class="rb-site-footer">
-    <div class="uk-container">
-        <div class="rb-site-footer__grid">
-            <div>
-                <p class="rb-eyebrow">Studio</p>
-                <h2 class="rb-site-footer__title">{{ company.about.title }}</h2>
-                <p class="rb-site-footer__body">{{ company.about.body }}</p>
-            </div>
-            <div class="rb-site-footer__meta">
-                <p><a href="mailto:{{ company.email }}">{{ company.email }}</a></p>
-                <p>{{ company.legal_name }}</p>
-                <p>{{ company.registration_label }}: {{ company.registration_value }}</p>
-            </div>
+<footer class="rb-container rb-site-footer" id="studio" aria-labelledby="studio-heading">
+    <div class="rb-site-footer__grid">
+        <div>
+            <h2 id="studio-heading">{{ company.about.title | escape }}</h2>
+            <p>{{ company.about.body | escape }}</p>
         </div>
-        <div class="rb-site-footer__bottom">
-            {% include social-links.html %}
-            <p>&copy; {{ "now" | date: "%Y" }} {{ company.copyright_name }}. All rights reserved.</p>
+        <div class="rb-site-footer__meta">
+            <p class="rb-site-footer__label">Contact</p>
+            <a class="rb-text-link" href="mailto:{{ company.email | escape }}">{{ company.email | escape }}</a>
+            <p class="rb-site-footer__legal">{{ company.legal_name | escape }}<br>
+                <span>{{ company.registration_label | escape }} {{ company.registration_value | escape }}</span>
+            </p>
         </div>
     </div>
+    <p class="rb-site-footer__bottom">&copy; {{ 'now' | date: '%Y' }} {{ company.copyright_name | escape }}. All rights reserved.</p>
 </footer>

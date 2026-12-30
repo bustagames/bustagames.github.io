@@ -13,12 +13,12 @@ about:
   title: About Busta Games
   body: Independent game studio publishing titles for mobile, desktop, and web.
 social_links:
-  - label: YouTube
-    href: https://www.youtube.com/@bustadev
-    icon: youtube
   - label: Instagram
     href: https://www.instagram.com/busta.games
     icon: instagram
+  - label: YouTube
+    href: https://www.youtube.com/@bustadev
+    icon: youtube
   - label: GitHub
     href: https://github.com/bustagames
     icon: github

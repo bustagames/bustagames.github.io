@@ -1,24 +1,39 @@
 ---
 layout: default
-title: Home
-body_class: rb-home-page
+body_class: rb-studio-page
 ---
-{% assign ordered_games = site.games | sort: "release_date" | reverse %}
 {% include site-header.html %}
-<main>
-    <section class="rb-games-section" id="games">
-        <div class="uk-container">
-            <div class="rb-section-heading">
-                <p class="rb-eyebrow">Catalog</p>
-                <h2>Published titles</h2>
-                <p>Explore the games we have released and download each one on its available platforms.</p>
-            </div>
-            <div class="rb-games-grid">
-                {% for game in ordered_games %}
-                {% include game-entry.html game=game %}
+<main id="main" class="rb-container">
+    <section class="rb-games-section" aria-labelledby="games-heading">
+        <div class="rb-section-heading">
+            <h1 id="games-heading">Our games<span>.</span></h1>
+            <a class="rb-text-link" href="{{ '/games/' | relative_url }}">View all games <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="rb-carousel" data-carousel>
+            <ul class="rb-carousel__track" id="featured-games" aria-label="Featured games" tabindex="0">
+                {% for slug in site.data.featured_games limit:6 %}
+                {% assign featured_game = site.games | where: "slug", slug | first %}
+                {% if featured_game %}
+                <li>{% include game-entry.html game=featured_game eager=forloop.first %}</li>
+                {% endif %}
                 {% endfor %}
+            </ul>
+            <div class="rb-carousel__controls" hidden>
+                <button type="button" data-previous aria-label="Previous game" aria-controls="featured-games">←</button>
+                <div class="rb-carousel__positions" role="group" aria-label="Carousel positions"></div>
+                <button type="button" data-next aria-label="Next game" aria-controls="featured-games">→</button>
             </div>
         </div>
     </section>
+
+    <section class="rb-engine" aria-labelledby="engine-heading">
+        <img src="{{ '/assets/rgine/logo.svg' | relative_url }}" alt="" width="48" height="58" decoding="async">
+        <div>
+            <h2 id="engine-heading">Rgine</h2>
+            <p>Our open-source Rust engine for 2D and 3D games.</p>
+        </div>
+        <a class="rb-text-link" href="https://busta.games/rgine/">Explore Rgine <span aria-hidden="true">↗</span></a>
+    </section>
 </main>
 {% include site-footer.html %}
+<script defer src="{{ '/assets/js/carousel.js' | relative_url }}"></script>

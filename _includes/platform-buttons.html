@@ -3,11 +3,12 @@
     {% for platform_key in platforms %}
     {% assign url_key = platform_key | append: "-url" %}
     {% assign platform_url = include.game[url_key] %}
+    {% assign label_key = platform_key | append: "-label" %}
     {% assign platform = site.data.platforms[platform_key] %}
     {% if platform_url %}
     <a class="rb-platform-button {{ platform.class_name }}" href="{{ platform_url }}" target="_blank" rel="noopener noreferrer">
-        <span uk-icon="icon: {{ platform.icon }}"></span>
-        <span>{{ platform.label }}</span>
+        <span uk-icon="icon: {{ platform.icon }}" aria-hidden="true"></span>
+        <span>{{ include.game[label_key] | default: platform.label | escape }}</span>
     </a>
     {% endif %}
     {% endfor %}

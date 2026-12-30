@@ -1,16 +1,11 @@
+{% assign card_game = include.game %}
+{% assign detail_url = '/games/' | append: card_game.slug | append: '/' | relative_url %}
+{% assign artwork_url = '/assets/games/' | append: card_game.slug | append: '/banner.webp' | relative_url %}
 <article class="rb-game-card">
-    <a class="rb-game-card__media" href="{{ include.game.url }}">
-        <img src="/assets/games/{{ include.game.slug | lowercase }}/banner.webp" alt="{{ include.game.title }} banner" loading="lazy" decoding="async">
+    <a class="rb-game-card__feature" href="{{ detail_url }}">
+        <img src="{{ artwork_url }}" alt="" {% unless include.eager %}loading="lazy"{% endunless %} decoding="async">
+        {% if card_game.genre %}<p class="rb-game-card__genre">{{ card_game.genre | escape }}</p>{% endif %}
+        <h2>{{ card_game.title | escape }}</h2>
     </a>
-    <div class="rb-game-card__content">
-        <div class="rb-game-card__topline">
-            <img class="rb-game-card__icon" src="/assets/games/{{ include.game.slug | lowercase }}/app-icon.webp" alt="{{ include.game.title }} icon" width="512" height="512" loading="lazy" decoding="async">
-            <div>
-                <p class="rb-game-card__kicker">Released {{ include.game.release_date | date: "%Y" }}</p>
-                <h3 class="rb-game-card__title"><a href="{{ include.game.url }}">{{ include.game.title }}</a></h3>
-            </div>
-        </div>
-        <p class="rb-game-card__description">{{ include.game.description | default: include.game.content | strip_html | normalize_whitespace }}</p>
-        {% include platform-buttons.html game=include.game %}
-    </div>
+    <a class="rb-text-link rb-game-card__download" href="{{ card_game.url | relative_url }}" aria-label="Get {{ card_game.title | escape }}">Get game <span aria-hidden="true">↗</span></a>
 </article>
